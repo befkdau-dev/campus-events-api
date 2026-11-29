@@ -43,4 +43,8 @@ export class FilterEventDTO {
   @IsInt()
   @Min(1)
   limit?: number;
+
+  @IsOptional()
+  @IsString()
+  search?: string;
 }

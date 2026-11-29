@@ -3,10 +3,12 @@ import { ConfigService } from '@nestjs/config';
 import { PassportStrategy } from '@nestjs/passport';
 import { ExtractJwt, Strategy } from 'passport-jwt';
 
+import { Role } from '../../common/enums/roles.enum.js';
+
 export interface AccessPayload {
   sub: number;
   email: string;
-  roles: string[];
+  roles: Role[];
 }
 
 @Injectable()
@@ -19,6 +21,10 @@ export class JwtAccessStrategy extends PassportStrategy(Strategy, 'jwt') {
   }
 
   validate(payload: AccessPayload) {
-    return payload;
+    return {
+      id: payload.sub,
+      email: payload.email,
+      roles: payload.roles,
+    };
   }
 }
